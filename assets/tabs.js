@@ -23,7 +23,7 @@
     document.title = `${TITLES[tab]} · Scope`;
     if (scroll) window.scrollTo({ top: 0, behavior: 'instant' in window ? 'instant' : 'auto' });
     // Charts drawn while hidden need a resize once visible again.
-    if (plan) document.title = 'Keyword Roadmap · Scope';
+    if (plan) document.title = 'Keyword Impact · Scope';
     if (tab === 'keywords') window.dispatchEvent(new Event('resize'));
   };
 

@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=15">
+<link rel="stylesheet" href="assets/style.css?v=16">
 </head>
 <body>
 <header class="topbar">
@@ -31,7 +31,7 @@
 
 <main class="wrap">
   <div class="tab-panel" id="tab-keywords" data-panel="keywords">
-  <div class="seg view-switch" id="kw-view" role="group" aria-label="Keyword views"><button type="button" data-view="keywords" aria-pressed="true">Current rankings</button><button type="button" data-view="roadmap" aria-pressed="false">Keyword Roadmap</button></div>
+  <div class="seg view-switch" id="kw-view" role="group" aria-label="Keyword views"><button type="button" data-view="keywords" aria-pressed="true">Current rankings</button><button type="button" data-view="roadmap" aria-pressed="false">Keyword Impact</button></div>
   <div id="view-rank">
   <section class="hero">
     <div class="eyebrow"><span class="eyebrow-dot"></span>Google rankings · Nashik, Pune, Mumbai, Maharashtra, India</div>
@@ -103,27 +103,23 @@
   </div>
   <div id="view-plan" hidden>
   <section class="hero">
-    <h1>Keyword Roadmap</h1>
-    <p class="lede">The <b>30 keywords</b> we plan to work on for <b>scope.org.in</b>, and how a search turns into an admission.</p>
+    <h1>Keyword Impact</h1>
+    <p class="lede">What changes for <b>scope.org.in</b>, and for your admissions, when we work on these <b>30 keywords</b>.</p>
   </section>
   <div class="page">
-    <div class="kpis" id="plan-kpis"></div>
-    <article class="card">
-      <div class="card-head"><div><h3>How it flows</h3><p>From a Google search to a student joining</p></div></div>
-      <ol class="flow"><li><b>1. Person searches</b><span>Types one of the 30 keywords into Google, or sees an ad.</span></li><li><b>2. Lands on a page</b><span>Course page, blog post or home page built for that search.</span></li><li><b>3. Builds trust</b><span>Syllabus, fees, placements, reviews and FAQs answer their doubts.</span></li><li><b>4. Enquires</b><span>Books a free demo, calls or fills the form.</span></li><li><b>5. Joins</b><span>A counsellor follows up and the student enrols.</span></li></ol>
-    </article>
-    <article class="card">
-      <div class="card-head"><div><h3>December action plan</h3><p>The order in which the work happens</p></div></div>
-      <div class="weeks"><div class="week"><span>Week 1</span><h4>Get ready</h4><ul><li>Check access, tracking and current numbers</li><li>Confirm search volume and difficulty for all 30</li><li>Blog: Data Science vs Data Analytics</li></ul></div><div class="week"><span>Week 2</span><h4>Fix the pages</h4><ul><li>New page titles with course and city</li><li>Upgrade course pages and add FAQs</li><li>Set up Google Business Profiles for Nashik and Pune</li><li>Blog: MERN vs MEAN Stack</li></ul></div><div class="week"><span>Week 3</span><h4>Launch</h4><ul><li>Start Google Ads on priority keywords</li><li>Publish a placements and success stories page</li><li>Blog: What is Generative AI?</li></ul></div><div class="week"><span>Week 4</span><h4>Measure</h4><ul><li>Check which pages Google has indexed</li><li>Record ranks for high priority keywords</li><li>Blog: Power BI vs Tableau</li><li>Monthly report and next plan</li></ul></div></div>
-    </article>
-    <article class="card">
-      <div class="card-head"><div><h3>The 30 keywords</h3><p id="plan-count"></p></div>
-        <div class="tracker-tools"><label class="pill-select"><select id="plan-cluster" aria-label="Course group"><option value="">All courses</option></select></label>
-        <label class="pill-select"><select id="plan-priority" aria-label="Priority"><option value="">All priorities</option><option>High</option><option>Medium</option><option>Low</option></select></label></div>
-      </div>
-      <div class="table-wrap max-h tall"><table class="table" id="tb-plan"><thead><tr><th>#</th><th>Keyword</th><th>Course</th><th>Stage</th><th>Target page</th><th>What we do</th><th>Priority</th><th>Channel</th></tr></thead><tbody></tbody></table></div>
-      <p class="report-help">This is a plan, not results. Search volume, difficulty and current rank are still to be measured.</p>
-    </article>
+    <div class="grid g-2">
+      <article class="card compare"><span class="tag">Today</span><h3>Mostly found by people who know your name</h3>
+        <ul><li><b>87%</b> of Google clicks come from name searches</li><li>Course pages get only about <b>5%</b> of clicks</li><li>Only <b>1.72%</b> of people who see you on Google click</li><li>Average position is <b>9.06</b>, low on page 1</li></ul>
+        <p class="report-help">Google Search Console, 18 Nov to 15 Dec 2026</p></article>
+      <article class="card compare after"><span class="tag">With these keywords</span><h3>Found by students looking for a course</h3>
+        <ul><li><b>26 of 30</b> keywords reach people without searching your name</li><li><b>10</b> target Nashik and <b>9</b> target Pune</li><li>Each search leads to a page that answers it</li><li>More of the right visitors can turn into enquiries</li></ul>
+        <p class="report-help">The direction we are working towards, not a guaranteed result</p></article>
+    </div>
+    <h2 class="section-title">What each keyword group does</h2>
+    <div class="impact-grid"><article class="card impact"><div class="impact-head"><h3>Full Stack</h3><span>7 keywords</span></div><div class="chips"><i>full stack developer course in nashik</i><i>full stack development course in pune</i><i>full stack course with placement</i><i>java full stack course in nashik</i><i>python full stack course in pune</i><i>.net full stack course nashik</i><i>full stack developer course fees</i></div><dl><dt>Who searches</dt><dd>Students and freshers who want a developer job</dd><dt>Effect on your website</dt><dd>The Full Stack page answers course, fees and placement questions for Nashik and Pune</dd><dt>Benefit for you</dt><dd class="gain">More course enquiries from people ready to join</dd></dl></article><article class="card impact"><div class="impact-head"><h3>MERN and MEAN</h3><span>4 keywords</span></div><div class="chips"><i>mern stack course in nashik</i><i>mern stack course in pune</i><i>mean stack course</i><i>mern vs mean stack</i></div><dl><dt>Who searches</dt><dd>Learners comparing or choosing a web stack</dd><dt>Effect on your website</dt><dd>MERN and MEAN pages get stronger, and a comparison blog brings early readers</dd><dt>Benefit for you</dt><dd class="gain">You reach students while they are still deciding</dd></dl></article><article class="card impact"><div class="impact-head"><h3>Data Science</h3><span>4 keywords</span></div><div class="chips"><i>data science course in nashik</i><i>data science course in pune with placement</i><i>data science course fees in pune</i><i>data science vs data analytics</i></div><dl><dt>Who searches</dt><dd>Students checking courses and fees in Nashik and Pune</dd><dt>Effect on your website</dt><dd>A clearer course page with fees and placement details, plus a guide blog</dd><dt>Benefit for you</dt><dd class="gain">Fewer doubts before the first call</dd></dl></article><article class="card impact"><div class="impact-head"><h3>Data Analytics</h3><span>5 keywords</span></div><div class="chips"><i>data analytics course in nashik</i><i>data analyst course in pune</i><i>power bi course in nashik</i><i>is coding required for data analytics</i><i>power bi vs tableau</i></div><dl><dt>Who searches</dt><dd>Beginners, including those worried about coding</dd><dt>Effect on your website</dt><dd>Course page, FAQ and Power BI content answer common questions</dd><dt>Benefit for you</dt><dd class="gain">A wider group of students finds you, not only coders</dd></dl></article><article class="card impact"><div class="impact-head"><h3>AI and ML</h3><span>5 keywords</span></div><div class="chips"><i>artificial intelligence course in nashik</i><i>machine learning course in pune</i><i>ai ml course with placement</i><i>generative ai course in pune</i><i>what is generative ai</i></div><dl><dt>Who searches</dt><dd>People interested in AI and generative AI</dd><dt>Effect on your website</dt><dd>The AI course page and a beginner guide cover a fast-moving topic</dd><dt>Benefit for you</dt><dd class="gain">SCOPE is seen as a place to learn new skills</dd></dl></article><article class="card impact"><div class="impact-head"><h3>AWS DevOps</h3><span>1 keyword</span></div><div class="chips"><i>aws devops course in pune</i></div><dl><dt>Who searches</dt><dd>Students looking for cloud and DevOps training in Pune</dd><dt>Effect on your website</dt><dd>The DevOps page is built around the Pune search</dd><dt>Benefit for you</dt><dd class="gain">A route to Pune students for this course</dd></dl></article><article class="card impact"><div class="impact-head"><h3>Your name</h3><span>4 keywords</span></div><div class="chips"><i>scope sumago</i><i>sumago infotech nashik</i><i>sumago infotech reviews</i><i>scope nashik it training</i></div><dl><dt>Who searches</dt><dd>People who already know SCOPE or Sumago</dd><dt>Effect on your website</dt><dd>Home page, reviews and placements information are stronger</dd><dt>Benefit for you</dt><dd class="gain">Visitors trust you faster and enquire</dd></dl></article></div>
+    <h2 class="section-title">Our targets for February 2027</h2>
+    <div class="kpis targets"><div class="kpi"><span class="kpi-label">Clicks from Google</span><div class="kpi-value">131+</div><div class="kpi-sub">Today: 119 · +10%</div></div><div class="kpi"><span class="kpi-label">Times seen on Google</span><div class="kpi-value">8,280+</div><div class="kpi-sub">Today: 6,903 · +20%</div></div><div class="kpi"><span class="kpi-label">High priority keywords on page 1</span><div class="kpi-value">3 more</div><div class="kpi-sub">Today: To be measured · from the starting count</div></div><div class="kpi"><span class="kpi-label">Enquiries from Google</span><div class="kpi-value">+10%</div><div class="kpi-sub">Today: To be measured · after tracking is fixed</div></div></div>
+    <p class="report-help">Targets, not promises. Google rankings usually take a few months to move.</p>
   </div>
   </div>
   </div>
@@ -174,7 +170,6 @@
 
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.6/dist/chart.umd.min.js"></script>
 <script src="assets/app.js?v=13"></script>
-<script src="assets/tabs.js?v=2"></script>
-<script src="assets/roadmap.js?v=1"></script>
+<script src="assets/tabs.js?v=3"></script>
 </body>
 </html>
