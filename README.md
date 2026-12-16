@@ -4,6 +4,8 @@ A static dashboard of where **scope.org.in** ranks on Google, by keyword and loc
 
 It reads two files and needs no server, sheet or login.
 
+**Live site:** https://scope-edtech.github.io/Scope-Dashboard/
+
 ## What it shows
 
 KPIs (keywords tracked, volume, average rank, top 10, estimated clicks, not ranking), rank distribution, volume by course, month-over-month trend, location comparison, quick wins (ranks 4 to 20), movers, a course by location heatmap, and a sortable keyword table with CSV export. Light and dark theme.
@@ -28,6 +30,10 @@ Notes on the embedded report:
 **Add a new month:** append that month's rows to `data/keywords.csv` and push. Older months stay in the month picker, and Movers and the trend compare each month with the one before.
 
 The shipped CSV is **placeholder data**, not measured figures. Get real numbers from Google Search Console (Performance, Queries, filtered by country and region) plus volume and difficulty from Semrush, Ahrefs or Google Keyword Planner. The repo is public, so `data/` is public too.
+
+## Deploy on GitHub Pages
+
+Pages publishes the `main` branch, root folder (**Settings, Pages, Deploy from a branch**). Every push to `main` redeploys.
 
 ## Deploy on Netlify
 
