@@ -233,3 +233,6 @@ code { font: 12px ui-monospace, SFMono-Regular, Menlo, monospace; background: rg
 .impact dd.gain { color: var(--fg); font-weight: 600; }
 .kpis.targets { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 @media (max-width: 1000px) { .impact-grid { grid-template-columns: 1fr; } .kpis.targets { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+#tb-report td, #tb-report th { padding-left: 10px; padding-right: 10px; }
+#tb-report td:nth-child(1), #tb-report td:nth-child(8) { white-space: normal; min-width: 170px; }
+.card-head a.btn { text-decoration: none; }
