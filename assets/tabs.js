@@ -7,7 +7,11 @@
   const panels = [...document.querySelectorAll('[data-panel]')];
 
   const show = (tab, scroll) => {
+    const plan = tab === 'roadmap';
     if (!TABS.includes(tab)) tab = 'keywords';
+    document.getElementById('view-rank').hidden = plan;
+    document.getElementById('view-plan').hidden = !plan;
+    document.querySelectorAll('#kw-view button').forEach((b) => b.setAttribute('aria-pressed', (b.dataset.view === 'roadmap') === plan));
     panels.forEach((p) => { p.hidden = p.dataset.panel !== tab; });
     links.forEach((a) => {
       if (a.dataset.tab === tab) a.setAttribute('aria-current', 'page');
@@ -19,6 +23,7 @@
     document.title = `${TITLES[tab]} · Scope`;
     if (scroll) window.scrollTo({ top: 0, behavior: 'instant' in window ? 'instant' : 'auto' });
     // Charts drawn while hidden need a resize once visible again.
+    if (plan) document.title = 'Keyword Roadmap · Scope';
     if (tab === 'keywords') window.dispatchEvent(new Event('resize'));
   };
 
@@ -27,6 +32,10 @@
     const tab = a.dataset.tab;
     history.replaceState(null, '', `#${tab}`);
     show(tab, true);
+  }));
+  document.querySelectorAll('#kw-view button').forEach((b) => b.addEventListener('click', () => {
+    history.replaceState(null, '', `#${b.dataset.view}`);
+    show(b.dataset.view, false);
   }));
   window.addEventListener('hashchange', () => show(location.hash.slice(1), true));
   show(location.hash.slice(1), false);

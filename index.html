@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=14">
+<link rel="stylesheet" href="assets/style.css?v=15">
 </head>
 <body>
 <header class="topbar">
@@ -31,6 +31,8 @@
 
 <main class="wrap">
   <div class="tab-panel" id="tab-keywords" data-panel="keywords">
+  <div class="seg view-switch" id="kw-view" role="group" aria-label="Keyword views"><button type="button" data-view="keywords" aria-pressed="true">Current rankings</button><button type="button" data-view="roadmap" aria-pressed="false">Keyword Roadmap</button></div>
+  <div id="view-rank">
   <section class="hero">
     <div class="eyebrow"><span class="eyebrow-dot"></span>Google rankings · Nashik, Pune, Mumbai, Maharashtra, India</div>
     <h1 id="page-title">Keyword Rankings</h1>
@@ -99,6 +101,32 @@
         </article>
       </section>
   </div>
+  <div id="view-plan" hidden>
+  <section class="hero">
+    <h1>Keyword Roadmap</h1>
+    <p class="lede">The <b>30 keywords</b> we plan to work on for <b>scope.org.in</b>, and how a search turns into an admission.</p>
+  </section>
+  <div class="page">
+    <div class="kpis" id="plan-kpis"></div>
+    <article class="card">
+      <div class="card-head"><div><h3>How it flows</h3><p>From a Google search to a student joining</p></div></div>
+      <ol class="flow"><li><b>1. Person searches</b><span>Types one of the 30 keywords into Google, or sees an ad.</span></li><li><b>2. Lands on a page</b><span>Course page, blog post or home page built for that search.</span></li><li><b>3. Builds trust</b><span>Syllabus, fees, placements, reviews and FAQs answer their doubts.</span></li><li><b>4. Enquires</b><span>Books a free demo, calls or fills the form.</span></li><li><b>5. Joins</b><span>A counsellor follows up and the student enrols.</span></li></ol>
+    </article>
+    <article class="card">
+      <div class="card-head"><div><h3>December action plan</h3><p>The order in which the work happens</p></div></div>
+      <div class="weeks"><div class="week"><span>Week 1</span><h4>Get ready</h4><ul><li>Check access, tracking and current numbers</li><li>Confirm search volume and difficulty for all 30</li><li>Blog: Data Science vs Data Analytics</li></ul></div><div class="week"><span>Week 2</span><h4>Fix the pages</h4><ul><li>New page titles with course and city</li><li>Upgrade course pages and add FAQs</li><li>Set up Google Business Profiles for Nashik and Pune</li><li>Blog: MERN vs MEAN Stack</li></ul></div><div class="week"><span>Week 3</span><h4>Launch</h4><ul><li>Start Google Ads on priority keywords</li><li>Publish a placements and success stories page</li><li>Blog: What is Generative AI?</li></ul></div><div class="week"><span>Week 4</span><h4>Measure</h4><ul><li>Check which pages Google has indexed</li><li>Record ranks for high priority keywords</li><li>Blog: Power BI vs Tableau</li><li>Monthly report and next plan</li></ul></div></div>
+    </article>
+    <article class="card">
+      <div class="card-head"><div><h3>The 30 keywords</h3><p id="plan-count"></p></div>
+        <div class="tracker-tools"><label class="pill-select"><select id="plan-cluster" aria-label="Course group"><option value="">All courses</option></select></label>
+        <label class="pill-select"><select id="plan-priority" aria-label="Priority"><option value="">All priorities</option><option>High</option><option>Medium</option><option>Low</option></select></label></div>
+      </div>
+      <div class="table-wrap max-h tall"><table class="table" id="tb-plan"><thead><tr><th>#</th><th>Keyword</th><th>Course</th><th>Stage</th><th>Target page</th><th>What we do</th><th>Priority</th><th>Channel</th></tr></thead><tbody></tbody></table></div>
+      <p class="report-help">This is a plan, not results. Search volume, difficulty and current rank are still to be measured.</p>
+    </article>
+  </div>
+  </div>
+  </div>
 
   <!-- SEARCH VISIBILITY (live Data Studio page) -->
   <div class="tab-panel" id="tab-search" data-panel="search" hidden>
@@ -146,6 +174,7 @@
 
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.6/dist/chart.umd.min.js"></script>
 <script src="assets/app.js?v=13"></script>
-<script src="assets/tabs.js?v=1"></script>
+<script src="assets/tabs.js?v=2"></script>
+<script src="assets/roadmap.js?v=1"></script>
 </body>
 </html>
