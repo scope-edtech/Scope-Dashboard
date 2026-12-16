@@ -82,7 +82,7 @@
     d.plugins.legend.display = false;
     Object.assign(d.plugins.tooltip, {
       backgroundColor: css('--surface-solid'), titleColor: css('--fg'), bodyColor: css('--fg-2'),
-      borderColor: css('--line-2'), borderWidth: 1, padding: 12, cornerRadius: 12,
+      borderColor: css('--line-2'), borderWidth: 1, padding: 12, cornerRadius: 10,
       titleFont: { weight: '700', family: 'Sora, Inter, sans-serif' }, boxPadding: 5, usePointStyle: true, caretSize: 0,
     });
   }
@@ -157,7 +157,7 @@
     if (!KW_LOADED) return;
     if (!KW.length) { nt.hidden = false; nt.innerHTML = '<b>No keyword data found.</b> Add <code>data/keywords.csv</code> (see the README) and redeploy.'; return; }
     nt.hidden = !KW_META.sample;
-    if (KW_META.sample) nt.innerHTML = '<b>Sample data.</b> Volumes, competition and ranks are placeholders, not measured figures. Replace <code>data/keywords.csv</code> with your Search Console / Semrush / Ahrefs export.';
+    if (KW_META.sample) nt.innerHTML = '<b>Sample data.</b> Volumes, competition and ranks on this tab are illustrative placeholders, not measured results.';
     const idx = KW_MONTHS.indexOf(state.kwMonth), prevMonth = idx > 0 ? KW_MONTHS[idx - 1] : '';
     const inMonth = (mo, geo) => KW.filter((d) => d.month === mo && d.geo === geo && kwMatch(d));
     const rows = inMonth(state.kwMonth, state.kwGeo);
@@ -167,7 +167,7 @@
     const s = kwStats(rows), ps = prevMonth ? kwStats(prevRows) : null;
     const dl = (cur, prev, goodUp = true, unit = '') => { if (!ps) return ''; const d = Math.round((cur - prev) * 10) / 10; if (!d) return '<span class="delta flat">No change</span>'; return `<span class="delta ${(d > 0) === goodUp ? 'good' : 'bad'}" title="vs ${esc(monthLabel(prevMonth))}">${svg(d > 0 ? 'up' : 'down')}${Math.abs(d)}${unit}</span>`; };
     kpis('#kpis-kw', [
-      { label: 'Keywords tracked', value: s.n, icon: 'target', accent: '#c8161d', sub: `${s.ranked} ranking in the top 50` },
+      { label: 'Keywords tracked', value: s.n, icon: 'target', accent: '#b4232a', sub: `${s.ranked} ranking in the top 50` },
       { label: 'Monthly search volume', value: s.vol, icon: 'trend', accent: '#1f2937', sub: state.kwGeo },
       { label: 'Average rank', value: Math.round(s.avg * 10) / 10, icon: 'star', accent: '#d97706', delta: dl(s.avg, ps ? ps.avg : 0, false), sub: 'of ranking keywords' },
       { label: 'Top 10 keywords', value: s.top10, icon: 'check', accent: '#15803d', delta: dl(s.top10, ps ? ps.top10 : 0), sub: `${s.top3} in the top 3` },
@@ -177,24 +177,24 @@
     // rank distribution
     const bk = [0, 0, 0, 0, 0];
     rows.forEach((d) => { bk[!d.rank ? 4 : d.rank <= 3 ? 0 : d.rank <= 10 ? 1 : d.rank <= 20 ? 2 : 3]++; });
-    chart('ch-kw-rank', { type: 'bar', data: { labels: ['1 to 3', '4 to 10', '11 to 20', '21 to 50', 'Not ranking'], datasets: [{ data: bk, backgroundColor: ['#14161a', '#4a4f5c', '#8b909c', '#c4c7cd', '#e6e4df'], borderRadius: 4, borderSkipped: false, maxBarThickness: 56 }] },
+    chart('ch-kw-rank', { type: 'bar', data: { labels: ['1 to 3', '4 to 10', '11 to 20', '21 to 50', 'Not ranking'], datasets: [{ data: bk, backgroundColor: ['#1f2d52', '#44598c', '#7489b8', '#aebbd8', '#e3e7f0'], borderRadius: 8, borderSkipped: false, maxBarThickness: 56 }] },
       options: { scales: { x: noGrid(), y: gridScale({ beginAtZero: true }) }, plugins: { tooltip: { callbacks: { label: (c) => ` ${c.raw} keywords (${pct(c.raw, s.n)}%)` } } } } });
     // volume by cluster
     const byC = [...groupBy(rows, 'cluster')].map(([k, g]) => ({ k, vol: g.reduce((a, d) => a + d.volume, 0), top10: g.filter((d) => d.rank > 0 && d.rank <= 10).length, n: g.length })).sort((x, y) => y.vol - x.vol);
-    chart('ch-kw-cluster', { type: 'bar', data: { labels: byC.map((x) => x.k), datasets: [{ data: byC.map((x) => x.vol), backgroundColor: '#2b2f36', borderRadius: 3, borderSkipped: false, maxBarThickness: 14 }] },
+    chart('ch-kw-cluster', { type: 'bar', data: { labels: byC.map((x) => x.k), datasets: [{ data: byC.map((x) => x.vol), backgroundColor: hGrad('#1f2d52', '#6c82b4'), borderRadius: 6, borderSkipped: false, maxBarThickness: 14 }] },
       options: { indexAxis: 'y', scales: { x: gridScale({ beginAtZero: true }), y: noGrid({ ticks: { ...tick(), color: css('--fg-2'), autoSkip: false } }) }, plugins: { tooltip: { callbacks: { label: (c) => ` ${fmtN(c.raw)} searches/month`, afterLabel: (c) => ` ${byC[c.dataIndex].top10} of ${byC[c.dataIndex].n} keywords in the top 10` } } } } });
     // trend across months (selected location)
     const tr = KW_MONTHS.map((m) => ({ m, st: kwStats(inMonth(m, state.kwGeo)) }));
     chart('ch-kw-trend', { data: { labels: tr.map((x) => monthLabel(x.m)), datasets: [
-      { type: 'bar', label: 'Top-10 keywords', data: tr.map((x) => x.st.top10), backgroundColor: '#dcdad5', borderRadius: 4, borderSkipped: false, maxBarThickness: 52, yAxisID: 'y', order: 2 },
-      { type: 'line', label: 'Avg. rank', data: tr.map((x) => Math.round(x.st.avg * 10) / 10), borderColor: '#c8161d', backgroundColor: '#c8161d', tension: .3, pointRadius: 3, borderWidth: 2, yAxisID: 'y2', order: 1 },
-    ] }, options: { interaction: { mode: 'index', intersect: false }, scales: { x: noGrid(), y: gridScale({ beginAtZero: true }), y2: { position: 'right', reverse: true, grid: { display: false }, border: { display: false }, ticks: { color: '#c8161d' }, title: { display: true, text: 'Avg. rank (lower is better)', color: css('--fg-3') } } }, plugins: { legend: legendTop } } });
+      { type: 'bar', label: 'Top-10 keywords', data: tr.map((x) => x.st.top10), backgroundColor: '#dbe1ee', borderRadius: 8, borderSkipped: false, maxBarThickness: 52, yAxisID: 'y', order: 2 },
+      { type: 'line', label: 'Avg. rank', data: tr.map((x) => Math.round(x.st.avg * 10) / 10), borderColor: '#b4232a', backgroundColor: '#b4232a', tension: .3, pointRadius: 4, pointBackgroundColor: '#fff', pointBorderWidth: 2, borderWidth: 2.5, yAxisID: 'y2', order: 1 },
+    ] }, options: { interaction: { mode: 'index', intersect: false }, scales: { x: noGrid(), y: gridScale({ beginAtZero: true }), y2: { position: 'right', reverse: true, grid: { display: false }, border: { display: false }, ticks: { color: '#b4232a' }, title: { display: true, text: 'Avg. rank (lower is better)', color: css('--fg-3') } } }, plugins: { legend: legendTop } } });
     // location comparison (all locations, other filters applied)
     const gs = KW_GEOS.map((g) => ({ g, st: kwStats(inMonth(state.kwMonth, g)) }));
     chart('ch-kw-geo', { data: { labels: gs.map((x) => x.g), datasets: [
-      { type: 'bar', label: 'Top-10 share %', data: gs.map((x) => pct(x.st.top10, x.st.n)), backgroundColor: '#dcdad5', borderRadius: 4, borderSkipped: false, maxBarThickness: 48, yAxisID: 'y', order: 2 },
-      { type: 'line', label: 'Avg. rank', data: gs.map((x) => Math.round(x.st.avg * 10) / 10), borderColor: '#c8161d', backgroundColor: '#c8161d', pointRadius: 4, showLine: false, yAxisID: 'y2', order: 1 },
-    ] }, options: { interaction: { mode: 'index', intersect: false }, scales: { x: noGrid(), y: gridScale({ beginAtZero: true, max: 100, ticks: { ...tick(), callback: (v) => v + '%' } }), y2: { position: 'right', reverse: true, min: 0, grid: { display: false }, border: { display: false }, ticks: { color: '#c8161d' } } }, plugins: { legend: legendTop } } });
+      { type: 'bar', label: 'Top-10 share %', data: gs.map((x) => pct(x.st.top10, x.st.n)), backgroundColor: '#dbe1ee', borderRadius: 8, borderSkipped: false, maxBarThickness: 48, yAxisID: 'y', order: 2 },
+      { type: 'line', label: 'Avg. rank', data: gs.map((x) => Math.round(x.st.avg * 10) / 10), borderColor: '#b4232a', backgroundColor: '#b4232a', pointRadius: 4, showLine: false, yAxisID: 'y2', order: 1 },
+    ] }, options: { interaction: { mode: 'index', intersect: false }, scales: { x: noGrid(), y: gridScale({ beginAtZero: true, max: 100, ticks: { ...tick(), callback: (v) => v + '%' } }), y2: { position: 'right', reverse: true, min: 0, grid: { display: false }, border: { display: false }, ticks: { color: '#b4232a' } } }, plugins: { legend: legendTop } } });
     // quick wins
     const win = rows.filter((d) => d.rank >= 4 && d.rank <= 20).sort((x, y) => y.score - x.score).slice(0, 12);
     $('#tb-kwwin').innerHTML = '<thead><tr><th>Keyword</th><th class="num">Rank</th><th class="num">Volume</th><th class="num">Score</th></tr></thead><tbody>' + (win.map((d) => `<tr><td>${esc(d.keyword)}</td><td class="num">${rankBadge(d.rank)}</td><td class="num">${fmtN(d.volume)}</td><td class="num">${fmtN(d.score)}</td></tr>`).join('') || '<tr><td colspan="4" class="muted">No keywords between rank 4 and 20.</td></tr>') + '</tbody>';
