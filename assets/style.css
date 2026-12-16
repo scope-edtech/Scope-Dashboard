@@ -247,3 +247,10 @@ code { font: 12px ui-monospace, SFMono-Regular, Menlo, monospace; background: rg
 .ok { color: var(--emerald); font-weight: 600; }
 @media (max-width: 1000px) { .flow { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 640px) { .flow { grid-template-columns: 1fr; } .presence td, .presence th { padding-left: 8px; padding-right: 8px; } }
+.presence th:first-child { width: 26%; } .presence th:nth-child(2) { width: 50%; }
+.presence small { display: block; color: var(--fg-3); font-size: 12px; }
+.lv { font-weight: 600; } .lv.high { color: var(--emerald); } .lv.medium { color: var(--amber); } .lv.low { color: var(--fg-3); }
+.ways { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.ways div { display: flex; flex-direction: column; gap: 6px; padding: 16px; border-radius: var(--r-md); background: var(--surface-2); }
+.ways span { color: var(--fg-2); font-size: 13px; }
+@media (max-width: 640px) { .ways { grid-template-columns: 1fr; } }
