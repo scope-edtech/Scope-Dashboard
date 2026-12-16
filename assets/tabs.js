@@ -1,8 +1,8 @@
 // Tabs: Keyword Rankings (built-in dashboard), Search Visibility and Traffic Report (live Data Studio pages).
 // The URL hash (#keywords, #search, #traffic) picks the tab, so each tab can be linked to directly.
 (() => {
-  const TABS = ['keywords', 'search', 'traffic'];
-  const TITLES = { keywords: 'Keyword Rankings', search: 'Search Visibility', traffic: 'Traffic Report' };
+  const TABS = ['keywords', 'search', 'traffic', 'presence'];
+  const TITLES = { keywords: 'Keyword Rankings', search: 'Search Visibility', traffic: 'Traffic Report', presence: 'Online Presence' };
   const links = [...document.querySelectorAll('.top-nav [data-tab]')];
   const panels = [...document.querySelectorAll('[data-panel]')];
 
