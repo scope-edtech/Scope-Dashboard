@@ -168,7 +168,6 @@
     const dl = (cur, prev, goodUp = true, unit = '') => { if (!ps) return ''; const d = Math.round((cur - prev) * 10) / 10; if (!d) return '<span class="delta flat">No change</span>'; return `<span class="delta ${(d > 0) === goodUp ? 'good' : 'bad'}" title="vs ${esc(monthLabel(prevMonth))}">${svg(d > 0 ? 'up' : 'down')}${Math.abs(d)}${unit}</span>`; };
     kpis('#kpis-kw', [
       { label: 'Keywords tracked', value: s.n, icon: 'target', accent: '#b4232a', sub: `${s.ranked} ranking in the top 50` },
-      { label: 'Monthly search volume', value: s.vol, icon: 'trend', accent: '#1f2937', sub: state.kwGeo },
       { label: 'Average rank', value: Math.round(s.avg * 10) / 10, icon: 'star', accent: '#d97706', delta: dl(s.avg, ps ? ps.avg : 0, false), sub: 'of ranking keywords' },
       { label: 'Top 10 keywords', value: s.top10, icon: 'check', accent: '#15803d', delta: dl(s.top10, ps ? ps.top10 : 0), sub: `${s.top3} in the top 3` },
       { label: 'Est. monthly clicks', value: s.clicks, icon: 'bolt', accent: '#475569', sub: 'from top-10 positions (estimate)' },
