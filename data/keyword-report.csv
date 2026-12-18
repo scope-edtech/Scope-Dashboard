@@ -1,31 +1,31 @@
-Keyword,Course,Position today (3 months),Times seen,Goal position (proposed),Keyword difficulty (our estimate),Priority,What changes
-scope sumago,Brand,No data,0,Top 10,Easy,High,Improve the home page
-sumago infotech nashik,Brand,9.9,206,Top 10,Easy,High,Improve the home page
-sumago infotech reviews,Brand,No data,0,Top 10,Easy,High,"Build a placements page, collect reviews"
-scope nashik it training,Brand,No data,0,Top 20,Easy,Medium,Improve the home page
-full stack developer course in nashik,Full Stack,15.0,1,Top 10,Medium,High,Upgrade the course page
-full stack development course in pune,Full Stack,No data,0,Top 10,Hard,High,Upgrade the course page
-full stack course with placement,Full Stack,No data,0,Top 10,Hard,High,Upgrade the course page
-java full stack course in nashik,Full Stack,No data,0,Top 10,Easy,High,Upgrade the course page
-python full stack course in pune,Full Stack,No data,0,Top 20,Medium,Medium,Upgrade the course page
-.net full stack course nashik,Full Stack,No data,0,Top 30,Easy,Low,Upgrade the course page
-full stack developer course fees,Full Stack,No data,0,Top 20,Hard,Medium,Upgrade the course page
-mern stack course in nashik,MERN / MEAN,No data,0,Top 10,Easy,High,Upgrade the course page
-mern stack course in pune,MERN / MEAN,No data,0,Top 10,Medium,High,Upgrade the course page
-mean stack course,MERN / MEAN,No data,0,Top 30,Hard,Low,Upgrade the course page
-mern vs mean stack,MERN / MEAN,No data,0,Top 20,Medium,Medium,Publish a blog post
-data science course in nashik,Data Science,No data,0,Top 10,Medium,High,Upgrade the course page
-data science course in pune with placement,Data Science,No data,0,Top 10,Hard,High,Upgrade the course page
-data science course fees in pune,Data Science,No data,0,Top 20,Medium,Medium,Upgrade the course page
-data science vs data analytics,Data Science,No data,0,Top 20,Hard,Medium,Publish a blog post
-data analytics course in nashik,Data Analytics,No data,0,Top 10,Medium,High,Upgrade the course page
-data analyst course in pune,Data Analytics,No data,0,Top 10,Hard,High,Upgrade the course page
-power bi course in nashik,Data Analytics,No data,0,Top 20,Easy,Medium,Upgrade the course page
-is coding required for data analytics,Data Analytics,No data,0,Top 30,Medium,Low,Add an FAQ answer
-power bi vs tableau,Data Analytics,No data,0,Top 30,Medium,Low,Publish a blog post
-artificial intelligence course in nashik,AI & ML,7.5,4,Top 10,Medium,High,Upgrade the course page
-machine learning course in pune,AI & ML,No data,0,Top 10,Hard,High,Upgrade the course page
-ai ml course with placement,AI & ML,No data,0,Top 10,Hard,High,Upgrade the course page
-generative ai course in pune,AI & ML,No data,0,Top 20,Medium,Medium,Upgrade the course page
-what is generative ai,AI & ML,No data,0,Top 20,Hard,Medium,Publish a blog post
-aws devops course in pune,AWS DevOps,No data,0,Top 10,Hard,High,Upgrade the course page
+Keyword,Course,Position today (3 months),Times seen,Keyword difficulty (our estimate),Goal in 2 months,Goal in 6 months,Priority,What changes
+scope sumago,Brand,No data,0,Easy,Top 20,Top 10,High,Improve the home page
+sumago infotech nashik,Brand,9.9,206,Easy,Stay in top 10,Top 5,High,Improve the home page
+sumago infotech reviews,Brand,No data,0,Easy,Top 20,Top 10,High,"Build a placements page, collect reviews"
+scope nashik it training,Brand,No data,0,Easy,Top 30,Top 20,Medium,Improve the home page
+full stack developer course in nashik,Full Stack,15.0,1,Medium,Stay in top 20,Top 10,High,Upgrade the course page
+full stack development course in pune,Full Stack,No data,0,Hard,Top 20,Top 20,High,Upgrade the course page
+full stack course with placement,Full Stack,No data,0,Hard,Top 20,Top 20,High,Upgrade the course page
+java full stack course in nashik,Full Stack,No data,0,Easy,Top 20,Top 10,High,Upgrade the course page
+python full stack course in pune,Full Stack,No data,0,Medium,Top 30,Top 20,Medium,Upgrade the course page
+.net full stack course nashik,Full Stack,No data,0,Easy,Top 50,Top 30,Low,Upgrade the course page
+full stack developer course fees,Full Stack,No data,0,Hard,Top 30,Top 20,Medium,Upgrade the course page
+mern stack course in nashik,MERN / MEAN,No data,0,Easy,Top 20,Top 10,High,Upgrade the course page
+mern stack course in pune,MERN / MEAN,No data,0,Medium,Top 20,Top 10,High,Upgrade the course page
+mean stack course,MERN / MEAN,No data,0,Hard,Top 50,Top 30,Low,Upgrade the course page
+mern vs mean stack,MERN / MEAN,No data,0,Medium,Top 30,Top 20,Medium,Publish a blog post
+data science course in nashik,Data Science,No data,0,Medium,Top 20,Top 10,High,Upgrade the course page
+data science course in pune with placement,Data Science,No data,0,Hard,Top 20,Top 20,High,Upgrade the course page
+data science course fees in pune,Data Science,No data,0,Medium,Top 30,Top 20,Medium,Upgrade the course page
+data science vs data analytics,Data Science,No data,0,Hard,Top 30,Top 20,Medium,Publish a blog post
+data analytics course in nashik,Data Analytics,No data,0,Medium,Top 20,Top 10,High,Upgrade the course page
+data analyst course in pune,Data Analytics,No data,0,Hard,Top 20,Top 20,High,Upgrade the course page
+power bi course in nashik,Data Analytics,No data,0,Easy,Top 30,Top 20,Medium,Upgrade the course page
+is coding required for data analytics,Data Analytics,No data,0,Medium,Top 50,Top 30,Low,Add an FAQ answer
+power bi vs tableau,Data Analytics,No data,0,Medium,Top 50,Top 30,Low,Publish a blog post
+artificial intelligence course in nashik,AI & ML,7.5,4,Medium,Stay in top 10,Top 5,High,Upgrade the course page
+machine learning course in pune,AI & ML,No data,0,Hard,Top 20,Top 20,High,Upgrade the course page
+ai ml course with placement,AI & ML,No data,0,Hard,Top 20,Top 20,High,Upgrade the course page
+generative ai course in pune,AI & ML,No data,0,Medium,Top 30,Top 20,Medium,Upgrade the course page
+what is generative ai,AI & ML,No data,0,Hard,Top 30,Top 20,Medium,Publish a blog post
+aws devops course in pune,AWS DevOps,No data,0,Hard,Top 20,Top 20,High,Upgrade the course page
